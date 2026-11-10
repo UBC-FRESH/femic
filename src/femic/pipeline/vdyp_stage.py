@@ -1371,6 +1371,8 @@ def run_vdyp_sampling(
             max_samples=max_samples,
         )
         nsamples_target = min(max(nsamples_target, min_samples), ss.shape[0])
+        if nsamples_target <= 0:
+            return vdyp_out
         nsamples_gap = nsamples_target - len(vdyp_out)
         nsamples_gap_rel = nsamples_gap / nsamples_target
         while nsamples_gap_rel > nsamples_c1 and ss.shape[0]:
