@@ -16289,3 +16289,25 @@ PYTHONPATH=src python -m femic.site_index \
 - No flood model or claim was produced.
 
 - P113.5: linked the public `femic-tsa27-instance` under `external/femic-tsa27-instance` and added it to the README instance list.
+
+## 2026-11-11 - MKRF delivered-log margin correction and private destination overlay
+
+- Corrected the public delivered-log haul accounting: `Cost_Harvesting` already
+  includes the CAD 12/m3 hauling assumption, so the route haul now replaces that
+  component instead of being added on top. Year-0 delivered net rose from
+  CAD 3.03M to CAD 3.49M; 100-year net rose from CAD 268.9M to CAD 304.9M.
+- Replaced the Chips-Ahoy-only AMV basis with a species-weighted 2026 menu
+  bridge. The first AMV-only pass understated year-0 delivered value by about
+  CAD 2.74M because Chips Ahoy's 2026 receipts were 82% hemlock.
+- Added the full 2026 destination portfolio: Chips Ahoy, Northview Stick,
+  Northview Weigh, Kanaka, Gallant, and Sigurdson. Built a local five-destination
+  route graph and retained Sigurdson as a private remote destination.
+- Added a private overlay under `ws4/runtime/private` (git-ignored) with 2024
+  actual net reconciliation, 2025 block-level harvest-and-haul rates, 2026
+  destination menus, and three multi-destination allocation scenarios.
+- Private 100-year net: about CAD 105.31/m3 on actual 2026 shares and CAD
+  125.49/m3 in a menu-optimized upper-bound scenario. Raw contractor rates and
+  destination-level private economics remain out of public outputs.
+- Public 200-iteration delivered-net search with CAD 30M per-decade floors:
+  objective 416,398; harvest 3,023,308 m3; net CAD 306,698,501; zero spatial
+  violations. 505 account-identity checks passed, worst error 3.7e-09.
