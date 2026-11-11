@@ -16617,3 +16617,30 @@ PYTHONPATH=src python -m femic.site_index \
   scenario-specific carbon accounts can be produced.
 - Added `scripts/build_mkrf_carbon_bundle.py`,
   `planning/2026-11-11_mkrf_carbon_screening.md`, and clean-room package manifest.
+
+## 2026-11-11 - MKRF carbon bridge and final integrated front
+
+- Built a canonical AU/IFM carbon dataset from the WS4 matrix and ran LibCBM on
+  the optimized high/base/low schedules.
+- Fixed a LibCBM unit defect at the WS4 engine boundary: LibCBM 2.10 returns
+  pool and flux mass in kilograms while the package declares tonnes. Carbon
+  accounts and raw tables are now in tC/tCO2e. WS4 commit `062a4d1`.
+- Primary-seed carbon end stocks:
+  - high retention: 830,131 tC ecosystem, 720,315 tC products;
+  - base: 872,418 tC, 693,248 tC;
+  - low retention: 871,344 tC, 692,472 tC.
+- Across three seeds, carbon ranges overlap. Carbon is reported as a front
+  attribute, not used as a dominance dimension.
+- Built the final three-point front on net after monetized road risk, volume,
+  retention, road spend, and physical road risk. All three retention scenarios
+  are non-dominated; low retention remains best on net after risk and volume.
+- Added `scripts/summarize_mkrf_carbon.py`, extended the scenario and seed-range
+  summarizers, and recorded the result in
+  `planning/2026-11-11_mkrf_final_front.md`.
+- Fire/slash is explicitly gated: no local fuel, weather, slash-load, or
+  treatment-cost inputs. Added `planning/2026-11-11_mkrf_fire_slash_status.md`
+  with the minimum data request and screening design.
+- Carbon run area is 4,810.85 ha; the screening package inventory is 4,581.9 ha.
+  The 228.93 ha difference is 145 blocks not carried by the bundle assignment
+  merge; their AU curves are present. The package inventory should be rebuilt
+  to the full matrix area before release.
