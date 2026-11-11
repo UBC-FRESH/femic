@@ -16476,3 +16476,17 @@ PYTHONPATH=src python -m femic.site_index \
 - The front is narrow because retention and hydrology are not yet varied. Added
   `planning/2026-11-11_mkrf_pareto_silv.md` and clean-room outputs under
   `processed/mkrf/2026-11-11-pareto/`.
+
+## 2026-11-11 - MKRF retention scenarios as model variants
+
+- Parameterized the silviculture exporter's netdown retention factors and added
+  a `--silviculture-config` override to the runtime-package initializer.
+- Built high- and low-retention model variants and WS4 matrices:
+  - high: 647.6 ha retention, CAD 270.23M net, 2.856M m3, road risk 1,233.9;
+  - base: 362.1 ha retention, CAD 296.90M net, 3.089M m3, road risk 1,233.9;
+  - low: 181.1 ha retention, CAD 312.02M net, 3.222M m3, road risk 1,233.9.
+- This establishes a real retention/volume/net trade-off. Retention targets on
+  a fixed matrix do not work because retention is structural, not a search
+  decision.
+- Added `config/silviculture_retention_{high,low}.yaml` and clean-room account
+  values under `processed/mkrf/2026-11-11-retention/`.
