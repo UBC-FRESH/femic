@@ -16435,3 +16435,14 @@ PYTHONPATH=src python -m femic.site_index \
 - Added final outputs under
   `processed/mkrf/2026-11-11-road-budget/net_silv_final/` and updated
   `planning/2026-11-11_mkrf_road_budget_opportunity_cost.md`.
+
+## 2026-11-11 - MKRF final net-revenue curve correction
+
+- The 80-iteration warm run finished higher than the 60-iteration run.
+- Final monotonic net-revenue envelope: CAD 9.375M/period at 500k,
+  CAD 14.375M at 750k, CAD 19.375M at 1M, then flat.
+- Marginal net revenue: 18.75 (0-500k), 20.00 (500k-750k), 20.00
+  (750k-1M), then zero.
+- Best realized road spend at the 1M-1.5M plateau is about CAD 0.518M/period.
+- Clean-room outputs refreshed under
+  `processed/mkrf/2026-11-11-road-budget/net_silv_final/`.
