@@ -16379,3 +16379,21 @@ PYTHONPATH=src python -m femic.site_index \
   `--budget-tolerance`. A probe that exceeds the budget is infeasible even if it
   meets the volume/flow floor.
 - Added WS4 tests for budget targets and CLI wiring; targeted max-flow tests pass.
+
+## 2026-11-11 - MKRF road-budget volume frontier and silviculture compile check
+
+- Refined the road-budget max-flow curve. Below about CAD 0.8M realized road
+  spend the even-flow volume floor is infeasible; at CAD 1M/period and above the
+  verified ceiling is 300,000 m3/decade. The only positive marginal segment is
+  about 1.2 m3 per CAD between CAD 0.75M and 1.0M.
+- Added `planning/2026-11-11_mkrf_road_budget_opportunity_cost.md` and clean-room
+  outputs under `processed/mkrf/2026-11-11-road-budget/`.
+- Applied Anna's silviculture regime fields to the runtime fragments and
+  regenerated the ForestModel XML with group-specific CT eligibility and
+  retention rules.
+- Compiled a new WS4 matrix from the modified XML/fragments. The 100-year
+  baseline rises to 3,089,250 m3, CAD 613.04M delivered value, and CAD 313.60M
+  delivered net; 505 account-identity checks pass.
+- The tracked XML/fragments and analysis files remain uncommitted because the
+  worktree already held pre-existing model changes; the compiled matrix is an
+  ignored runtime artifact.
