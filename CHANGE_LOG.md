@@ -16421,3 +16421,17 @@ PYTHONPATH=src python -m femic.site_index \
   CAD 387.47M (CAD 125.42/m3).
 - The silviculture regime model therefore raises delivered value and net revenue
   while preserving the existing destination allocation logic.
+
+## 2026-11-11 - MKRF silviculture-matrix road-budget net-revenue frontier
+
+- Warm-started the net-revenue budget scan from the previous budget's best
+  schedule. Raw finite-search results remain non-monotonic above CAD 1M, so the
+  marginal table uses a running-maximum envelope.
+- Monotonic envelope: CAD 9.375M/period at 500k, CAD 13.75M at 750k,
+  CAD 18.75M at 1M, then flat. Realized road spend at the plateau is about
+  CAD 0.473M/period.
+- Marginal net revenue: 18.75 (0-500k), 17.50 (500k-750k), 20.00
+  (750k-1M), then zero.
+- Added final outputs under
+  `processed/mkrf/2026-11-11-road-budget/net_silv_final/` and updated
+  `planning/2026-11-11_mkrf_road_budget_opportunity_cost.md`.
