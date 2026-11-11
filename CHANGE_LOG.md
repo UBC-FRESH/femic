@@ -16655,3 +16655,16 @@ PYTHONPATH=src python -m femic.site_index \
 - Extended the carbon, front, and seed-range summaries with HWP stock, HWP
   end-of-life, and system-emission fields. All nine carbon runs were replayed
   with the HWP config.
+- Corrected the carbon event targeting. Block-level events had been applied to
+  every fragment in the block, including retained area. Managed-area target
+  schedules now pass `target_track` and `target_area_ha`; this is a proportional
+  managed-area approximation, not a spatial retention map.
+- Corrected primary-seed optimized carbon: high 895,375 tC, base 903,479 tC,
+  low 887,155 tC ecosystem end. HWP end: 76,198, 74,558, and 77,424 tC.
+- Added a fixed-schedule retention experiment. Replaying the same base harvest
+  schedule on all three matrices gives a monotonic result: high 929,693 tC,
+  base 903,479 tC, low 888,507 tC ecosystem end, with HWP in the reverse order.
+- A 54-track managed/unmanaged package was prototyped, but LibCBM returned
+  near-zero carbon for managed stands once unmanaged classifier values were
+  added. That path was removed; the target-area approximation is the current
+  fallback until the classifier mapping is fixed.
