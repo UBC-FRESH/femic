@@ -16577,3 +16577,17 @@ PYTHONPATH=src python -m femic.site_index \
 - The monetary overlay does not reverse the retention conclusion: low retention
   still has the highest net after risk, by about CAD 33.7M over high retention.
 - Added clean-room summary under `processed/mkrf/2026-11-11-risk-cost/`.
+
+## 2026-11-11 - MKRF direct monetary risk optimization
+
+- Re-optimized high/base/low retention directly on
+  `product.NetRevenueRoadRiskCost` with an 18M/period floor.
+- Results after monetized risk:
+  - high retention: CAD 195.73M, 2.836M m3, 647.64 ha;
+  - base: CAD 232.19M, 3.054M m3, 362.12 ha;
+  - low retention: CAD 251.34M, 3.215M m3, 181.06 ha.
+- Low retention remains best after risk, by about CAD 55.6M over high retention.
+- Direct optimization improves the base from CAD 212.89M (replay) to
+  CAD 232.19M and low from CAD 230.89M to CAD 251.34M.
+- Added clean-room summary under
+  `processed/mkrf/2026-11-11-risk-cost/optimized/`.
