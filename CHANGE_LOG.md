@@ -16526,3 +16526,13 @@ PYTHONPATH=src python -m femic.site_index \
   narrower secondary frontier.
 - Added clean-room outputs under
   `processed/mkrf/2026-11-11-pareto/combined_v2/`.
+
+## 2026-11-11 - MKRF full 8-member risk Pareto
+
+- The full 8-member risk portfolio completed with two unique points:
+  - CAD 290.28M net, 3.092M m3, CAD 59.18M road, risk 1,747.80;
+  - CAD 294.11M net, 3.125M m3, CAD 59.39M road, risk 1,786.81.
+- Rebuilt the combined retention/risk front with the full risk points; six
+  scenarios remain non-dominated.
+- Added clean-room outputs under
+  `processed/mkrf/2026-11-11-pareto/combined_v3/`.
