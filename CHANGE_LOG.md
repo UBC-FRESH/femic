@@ -16328,3 +16328,20 @@ PYTHONPATH=src python -m femic.site_index \
   `processed/mkrf/2026-11-11-hydrology/road_closure/`.
 - This is a hydrologic screening priority, not a field culvert inventory or an
   economic deactivation plan.
+
+## 2026-11-11 - MKRF road-closure economic and risk frontiers
+
+- Added explicit screening assumptions for maintenance savings, access value,
+  and deactivation cost by road status in
+  `config/road_closure_scenarios.mkrf.yaml`.
+- Added a binary MILP budget frontier over the road-segment hydrologic ranking.
+- Under central assumptions, only 5.1 km (2.7% of network) has positive annual
+  net benefit; active roads are not selected because access loss dominates.
+- Under hydrology-first weighting, 42.7 km (22.3%) covers 35.7% of candidate
+  crossings with about CAD 99.8k annual net benefit.
+- The pure risk-first curve covers 64% of crossings for CAD 500k and 89.9% for
+  CAD 750k of one-time deactivation cost, at a large annual access trade-off.
+- Added `scripts/road_closure_frontier.py` and
+  `planning/2026-11-11_mkrf_road_closure_frontier.md`; outputs are in the
+  public GIS tree and the private clean room.
+- Coefficients are planning assumptions, not MKRF contract rates.
