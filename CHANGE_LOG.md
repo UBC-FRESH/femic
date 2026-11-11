@@ -16362,3 +16362,20 @@ PYTHONPATH=src python -m femic.site_index \
   the public road-closure frontier and private clean room.
 - Cascading disconnection from closing multiple segments at once is still not
   modeled.
+
+## 2026-11-11 - MKRF silviculture regimes and route-budget max flow
+
+- Pulled Anna Tobiasz's Basecamp message "MKRF Silviculture Logic" and added
+  `config/silviculture_regimes.mkrf.yaml`, a fragment-level classifier, and a
+  regime assignment table under `data/model_input_bundle/`.
+- The classifier reproduces Anna's area targets: SI groups within 0.1 ha,
+  low-operability 553.41 ha, and the over-130-year exclusion at 831.25 ha total
+  (189.85 ha operable, 319.32 ha low operability).
+- Added regime-level CT eligibility, retention factors, and planting mixes to
+  the silviculture and TIPSY configs; the current AU-only build still uses the
+  family defaults until the runtime fragments carry the site-index group.
+- Added route config and probe-level budget feasibility to WS4's max-flow
+  search: `--route-config`, `--budget-account`, `--budget-limit`, and
+  `--budget-tolerance`. A probe that exceeds the budget is infeasible even if it
+  meets the volume/flow floor.
+- Added WS4 tests for budget targets and CLI wiring; targeted max-flow tests pass.
