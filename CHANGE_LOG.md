@@ -16311,3 +16311,20 @@ PYTHONPATH=src python -m femic.site_index \
 - Public 200-iteration delivered-net search with CAD 30M per-decade floors:
   objective 416,398; harvest 3,023,308 m3; net CAD 306,698,501; zero spatial
   violations. 505 account-identity checks passed, worst error 3.7e-09.
+
+## 2026-11-11 - MKRF first-pass road-closure screening
+
+- Joined all 750 road/water crossing candidates to the 2025 road network within
+  30 m; 161 of 407 road segments carry at least one candidate.
+- Added upstream contributing area from the 5 m flow-accumulation raster, road
+  relief/slope, stream-class risk, crossing confidence, and a status-based
+  access proxy.
+- Produced a segment ranking, road-label ranking, and cumulative deactivation
+  curve. The top 12.3% of network length covers 20.3% of candidate crossings;
+  the top 50.6% covers 86.5%.
+- Added `scripts/road_closure_screening.py` and
+  `planning/2026-11-11_mkrf_road_closure_screening.md`.
+- Outputs are in the public GIS processed tree and the private clean room under
+  `processed/mkrf/2026-11-11-hydrology/road_closure/`.
+- This is a hydrologic screening priority, not a field culvert inventory or an
+  economic deactivation plan.
