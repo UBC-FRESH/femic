@@ -16460,3 +16460,19 @@ PYTHONPATH=src python -m femic.site_index \
 - Started the first route-aware 3x3 Pareto on `matrix_silv`; the initial smoke
   exposed final-period metric selection, so the rerun uses horizon-summed
   metrics.
+
+## 2026-11-11 - MKRF first route-aware Pareto and portfolio accounting fix
+
+- Fixed `Optimizer.run()` so a populated initial schedule with an infinite
+  objective is retained instead of being discarded.
+- Fixed portfolio metrics double-counting product accounts present in both
+  `account_values.csv` and `product_values.csv`.
+- Ran a 3x3 route-aware Pareto on `matrix_silv` varying delivered-net and road
+  budget weights. After deduplicating identical points, three schedules are
+  non-dominated:
+  - CAD 290.28M net, 3.0918M m3, CAD 59.18M road, 362.1 ha retention;
+  - CAD 294.11M net, 3.1235M m3, CAD 59.40M road, 362.1 ha retention;
+  - CAD 294.11M net, 3.1249M m3, CAD 59.39M road, 362.1 ha retention.
+- The front is narrow because retention and hydrology are not yet varied. Added
+  `planning/2026-11-11_mkrf_pareto_silv.md` and clean-room outputs under
+  `processed/mkrf/2026-11-11-pareto/`.
