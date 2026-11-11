@@ -16446,3 +16446,17 @@ PYTHONPATH=src python -m femic.site_index \
 - Best realized road spend at the 1M-1.5M plateau is about CAD 0.518M/period.
 - Clean-room outputs refreshed under
   `processed/mkrf/2026-11-11-road-budget/net_silv_final/`.
+
+## 2026-11-11 - WS4 portfolio route/patch fix
+
+- Fixed `Optimizer.run()` discarding a populated initial schedule when its
+  objective was exactly infinite. The incumbent acceptance now uses
+  `if not best or candidate_obj < best_obj`, including serial, parallel, and
+  island search paths.
+- Wired route, patch-account, topology, opening-size, and green-up settings
+  through the portfolio runner and CLI.
+- Added a regression test for an infeasible but populated initial schedule.
+- Optimizer, portfolio, and max-flow tests pass (77 tests).
+- Started the first route-aware 3x3 Pareto on `matrix_silv`; the initial smoke
+  exposed final-period metric selection, so the rerun uses horizon-summed
+  metrics.
