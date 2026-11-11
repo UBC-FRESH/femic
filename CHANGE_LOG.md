@@ -16591,3 +16591,14 @@ PYTHONPATH=src python -m femic.site_index \
   CAD 232.19M and low from CAD 230.89M to CAD 251.34M.
 - Added clean-room summary under
   `processed/mkrf/2026-11-11-risk-cost/optimized/`.
+
+## 2026-11-11 - MKRF three-seed monetary-risk retention check
+
+- Repeated the direct monetary-risk optimization for seeds 42, 43, and 44 on
+  high/base/low retention.
+- Mean net after risk: high CAD 200.29M, base CAD 231.60M, low CAD 246.76M.
+- Ranges do not overlap: high max 202.81M < base min 229.33M < low min
+  244.41M.
+- The retention conclusion survives seed variation when road risk is monetized.
+- Added clean-room outputs under
+  `processed/mkrf/2026-11-11-risk-cost/seed_range/`.
