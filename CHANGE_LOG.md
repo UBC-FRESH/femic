@@ -16397,3 +16397,18 @@ PYTHONPATH=src python -m femic.site_index \
 - The tracked XML/fragments and analysis files remain uncommitted because the
   worktree already held pre-existing model changes; the compiled matrix is an
   ignored runtime artifact.
+
+## 2026-11-11 - MKRF road-budget net-revenue frontier
+
+- Completed the net-revenue epsilon-constraint run with even-flow volume
+  preserved.
+- Net-revenue floor rises from CAD 7.5M/period at CAD 500k road budget to
+  CAD 11.25M/period at CAD 1M, then flattens. Best realized road spend at the
+  plateau is about CAD 0.835M/period.
+- Marginal net revenue per CAD of road budget is 15.0 (0-500k), 10.0
+  (500k-750k), 5.0 (750k-1M), then zero above CAD 1M.
+- Added the net-revenue tables to
+  `planning/2026-11-11_mkrf_road_budget_opportunity_cost.md` and clean-room
+  outputs under `processed/mkrf/2026-11-11-road-budget/net_refined/`.
+- Both frontiers still use the pre-silviculture matrix; repeat on
+  `ws4/runtime/matrix_silv` before the Pareto review.
