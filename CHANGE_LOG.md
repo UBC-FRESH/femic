@@ -16412,3 +16412,12 @@ PYTHONPATH=src python -m femic.site_index \
   outputs under `processed/mkrf/2026-11-11-road-budget/net_refined/`.
 - Both frontiers still use the pre-silviculture matrix; repeat on
   `ws4/runtime/matrix_silv` before the Pareto review.
+
+## 2026-11-11 - MKRF private destination results on the silviculture matrix
+
+- Re-ran the private multi-destination scenarios on `matrix_silv`.
+- 100-year results: actual 2026 shares CAD 325.17M net (CAD 105.26/m3),
+  25% reallocation CAD 339.24M (CAD 109.81/m3), and menu-optimized upper bound
+  CAD 387.47M (CAD 125.42/m3).
+- The silviculture regime model therefore raises delivered value and net revenue
+  while preserving the existing destination allocation logic.
