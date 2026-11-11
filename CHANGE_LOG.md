@@ -16536,3 +16536,18 @@ PYTHONPATH=src python -m femic.site_index \
   scenarios remain non-dominated.
 - Added clean-room outputs under
   `processed/mkrf/2026-11-11-pareto/combined_v3/`.
+
+## 2026-11-11 - MKRF matched-budget retention front
+
+- Ran base, high-retention, and low-retention matrices with the same targets,
+  seed, route-risk model, and 120-iteration/100-year budget.
+- Optimized results:
+  - high retention: 647.64 ha, CAD 266.60M net, 2.872M m3, CAD 57.40M road,
+    risk 1,576.22;
+  - base: 362.12 ha, CAD 291.80M, 3.138M m3, CAD 59.89M, risk 1,810.18;
+  - low retention: 181.06 ha, CAD 307.36M, 3.265M m3, CAD 59.29M, risk 1,758.09.
+- Combined with the risk Pareto A/B points, five scenarios are non-dominated.
+  Retention remains the dominant trade-off.
+- Added clean-room outputs under
+  `processed/mkrf/2026-11-11-retention/optimized/` and
+  `processed/mkrf/2026-11-11-pareto/combined_v4/`.
