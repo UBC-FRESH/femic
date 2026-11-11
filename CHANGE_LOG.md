@@ -16345,3 +16345,20 @@ PYTHONPATH=src python -m femic.site_index \
   `planning/2026-11-11_mkrf_road_closure_frontier.md`; outputs are in the
   public GIS tree and the private clean room.
 - Coefficients are planning assumptions, not MKRF contract rates.
+
+## 2026-11-11 - MKRF connectivity-based road access
+
+- Added `scripts/road_access_dependency.py` to trace each linked block to the
+  south gate and measure unique dependent blocks and scheduled volume by road
+  segment.
+- 581 internal road segments are used by at least one block; 351 of 407 road
+  features carry dependent volume; zero linked blocks are unreachable.
+- A20/A is the dominant access corridor (about 2.99M m3 and 1,760 blocks on
+  A20), followed by F/F10/F1/F3/E and K.
+- Added connectivity-based access scenarios to the road-closure frontier. Under
+  current weights, the connectivity scenario selects the same 5.1 km set as the
+  status proxy; the selected low-access segments also have low dependent volume.
+- Added `planning/2026-11-11_mkrf_road_connectivity_access.md` and outputs under
+  the public road-closure frontier and private clean room.
+- Cascading disconnection from closing multiple segments at once is still not
+  modeled.
