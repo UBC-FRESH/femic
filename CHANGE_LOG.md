@@ -16551,3 +16551,16 @@ PYTHONPATH=src python -m femic.site_index \
 - Added clean-room outputs under
   `processed/mkrf/2026-11-11-retention/optimized/` and
   `processed/mkrf/2026-11-11-pareto/combined_v4/`.
+
+## 2026-11-11 - MKRF three-seed retention robustness
+
+- Ran seeds 42, 43, and 44 for high/base/low retention at the matched search
+  budget.
+- Mean net revenue: high CAD 266.84M, base CAD 289.42M, low CAD 305.33M.
+- Mean volume: high 2.870M m3, base 3.089M m3, low 3.223M m3.
+- Seed ranges do not overlap on net revenue or volume, so the retention
+  trade-off survives seed variation.
+- Road-risk ranges overlap; the risk ordering is weaker than the retention
+  ordering.
+- Added `scripts/summarize_mkrf_seed_range.py` and clean-room outputs under
+  `processed/mkrf/2026-11-11-pareto/seed_range/`.
