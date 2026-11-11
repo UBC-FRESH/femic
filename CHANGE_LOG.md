@@ -16602,3 +16602,18 @@ PYTHONPATH=src python -m femic.site_index \
 - The retention conclusion survives seed variation when road risk is monetized.
 - Added clean-room outputs under
   `processed/mkrf/2026-11-11-risk-cost/seed_range/`.
+
+## 2026-11-11 - MKRF screening carbon package
+
+- Built a screening carbon bundle from the MKRF curves, fragments, and
+  leading-species assignments.
+- Exported a LibCBM package: 27 AUs, 1,618 fragments, 4,581.9 ha, 837 yield
+  rows, package `femic-carbon-mkrf-cd5636bb5c12`.
+- Caveats: unmanaged curves fall back to managed curves for AUs without
+  first-growth support, and species shares use leading species rather than full
+  VRI species volumes.
+- WS4 carbon linkage is blocked: the matrix has 4,735 tracks while the package
+  has 27 AU/IFM tracks. A WS4-track to carbon-track bridge is required before
+  scenario-specific carbon accounts can be produced.
+- Added `scripts/build_mkrf_carbon_bundle.py`,
+  `planning/2026-11-11_mkrf_carbon_screening.md`, and clean-room package manifest.
