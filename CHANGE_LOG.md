@@ -16564,3 +16564,16 @@ PYTHONPATH=src python -m femic.site_index \
   ordering.
 - Added `scripts/summarize_mkrf_seed_range.py` and clean-room outputs under
   `processed/mkrf/2026-11-11-pareto/seed_range/`.
+
+## 2026-11-11 - MKRF monetary road-risk overlay
+
+- Added `route_risk_cost.yaml`: segment risk in score-kilometres, priced at
+  CAD 100 per score-km-year from the road-closure frontier, exposed as
+  `product.NetRevenueRoadRiskCost`.
+- Replayed the optimized retention schedules through the overlay:
+  - high retention: CAD 266.60M before risk, CAD 69.38M risk, CAD 197.21M after;
+  - base: CAD 291.80M, CAD 78.92M, CAD 212.89M;
+  - low retention: CAD 307.36M, CAD 76.46M, CAD 230.89M.
+- The monetary overlay does not reverse the retention conclusion: low retention
+  still has the highest net after risk, by about CAD 33.7M over high retention.
+- Added clean-room summary under `processed/mkrf/2026-11-11-risk-cost/`.
