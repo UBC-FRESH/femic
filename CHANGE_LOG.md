@@ -16646,3 +16646,12 @@ PYTHONPATH=src python -m femic.site_index \
   footprint table, not independent VRI evidence. Added
   `scripts/rebuild_carbon_package_inventory.py`; all nine carbon runs were
   replayed against the rebuilt package.
+- Added `config/carbon/hwp.mkrf.yaml` with public BC HWP assumptions and
+  displacement disabled for the physical ledger. Primary-seed HWP end stocks
+  are 87,304 tC (high), 79,830 tC (base), and 80,176 tC (low); cumulative
+  system emissions are +114,412, −13,236, and −10,566 tCO2e. Three-seed HWP
+  and system-emission ranges overlap, so HWP remains an attribute, not a
+  dominance dimension.
+- Extended the carbon, front, and seed-range summaries with HWP stock, HWP
+  end-of-life, and system-emission fields. All nine carbon runs were replayed
+  with the HWP config.
