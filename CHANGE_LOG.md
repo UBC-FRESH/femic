@@ -16503,3 +16503,15 @@ PYTHONPATH=src python -m femic.site_index \
   patch-first schedule is used.
 - Clean-room outputs under `processed/mkrf/2026-11-11-retention/front/`.
 - Risk-ceiling variants are still running.
+
+## 2026-11-11 - MKRF combined retention and road-risk front
+
+- The 200-risk-ceiling run completed: CAD 291.80M net, 3.138M m3, CAD 59.89M
+  road spend, road risk 1,810.18, retention 362.12 ha.
+- The 50-risk-ceiling run was stopped after more than an hour with no outputs.
+- Combined with the retention variants, four scenarios are non-dominated on the
+  current sample: base, high retention, low retention, and risk-200.
+- Retention still dominates the trade-off: low retention gives CAD 312.02M net
+  and 3.222M m3 at 181.06 ha; high retention gives CAD 270.23M and 2.856M m3 at
+  647.64 ha.
+- Added clean-room outputs under `processed/mkrf/2026-11-11-pareto/combined/`.
