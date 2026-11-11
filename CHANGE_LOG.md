@@ -16515,3 +16515,14 @@ PYTHONPATH=src python -m femic.site_index \
   and 3.222M m3 at 181.06 ha; high retention gives CAD 270.23M and 2.856M m3 at
   647.64 ha.
 - Added clean-room outputs under `processed/mkrf/2026-11-11-pareto/combined/`.
+
+## 2026-11-11 - MKRF combined retention and risk Pareto v2
+
+- The 4-member risk-only Pareto completed with two distinct points:
+  - CAD 291.56M net, 3.101M m3, CAD 59.17M road, risk 1,747.41;
+  - CAD 294.15M net, 3.123M m3, CAD 59.39M road, risk 1,785.87.
+- Combined with the retention variants and risk-200 run, six scenarios are
+  non-dominated. Retention remains the dominant trade-off; road risk is a
+  narrower secondary frontier.
+- Added clean-room outputs under
+  `processed/mkrf/2026-11-11-pareto/combined_v2/`.
