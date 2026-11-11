@@ -16490,3 +16490,16 @@ PYTHONPATH=src python -m femic.site_index \
   decision.
 - Added `config/silviculture_retention_{high,low}.yaml` and clean-room account
   values under `processed/mkrf/2026-11-11-retention/`.
+
+## 2026-11-11 - MKRF retention front and scenario summarizer
+
+- Added `scripts/summarize_mkrf_scenarios.py` to compare scenario account values
+  and write a non-dominated front on net revenue, volume, road spend, road risk,
+  and retention.
+- Retention scenario front: high retention (647.6 ha, CAD 270.23M net,
+  2.856M m3), base (362.1 ha, CAD 296.90M, 3.089M m3), and low retention
+  (181.1 ha, CAD 312.02M, 3.222M m3). All three are non-dominated on
+  retention/net/volume; road spend and risk are constant because the same
+  patch-first schedule is used.
+- Clean-room outputs under `processed/mkrf/2026-11-11-retention/front/`.
+- Risk-ceiling variants are still running.
