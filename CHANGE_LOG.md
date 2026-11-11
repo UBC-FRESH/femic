@@ -16640,7 +16640,9 @@ PYTHONPATH=src python -m femic.site_index \
 - Fire/slash is explicitly gated: no local fuel, weather, slash-load, or
   treatment-cost inputs. Added `planning/2026-11-11_mkrf_fire_slash_status.md`
   with the minimum data request and screening design.
-- Carbon run area is 4,810.85 ha; the screening package inventory is 4,581.9 ha.
-  The 228.93 ha difference is 145 blocks not carried by the bundle assignment
-  merge; their AU curves are present. The package inventory should be rebuilt
-  to the full matrix area before release.
+- Rebuilt the carbon package inventory from the canonical matrix footprint.
+  Package and run now both cover 4,810.85 ha. The original assignment merge had
+  omitted 145 blocks (228.93 ha). The rebuilt inventory is a reconstructed
+  footprint table, not independent VRI evidence. Added
+  `scripts/rebuild_carbon_package_inventory.py`; all nine carbon runs were
+  replayed against the rebuilt package.
