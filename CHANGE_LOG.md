@@ -16733,3 +16733,11 @@ PYTHONPATH=src python -m femic.site_index \
   with the assumption note and CSV attached. Priority 1 is local fuel review,
   measured slash load by harvest system, treatment cost/productivity, fire
   weather, ignition/suppression, and values-at-risk.
+- Built fire/slash screening v1 from the actual BC fuel map, 2020–2024
+  cutblocks, 5 m DEM slope/aspect, and FBP surface/crown fire. Under moderate
+  weather, C-5 is mostly low hazard (mean 467 kW/m), C-3 is moderate (1,793),
+  and M-1/2 is the standout (9,357); under high weather all standing classes are
+  extreme. Recent cutblocks total 293.9 ha; untreated slash is the highest
+  hazard (mean 82,433 kW/m), burning reduces it to 13,739, chipping to 41,216.
+  Outputs: `ws4/runtime/fire_slash_v1/` and
+  `planning/2026-11-12_mkrf_fire_slash_screening_v1.md`.
