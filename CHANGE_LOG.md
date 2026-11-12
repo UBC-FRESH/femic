@@ -16709,3 +16709,6 @@ PYTHONPATH=src python -m femic.site_index \
   `features.csv`, and `products.csv`. The model commit was written from the
   index tree to avoid storing payloads. A clean annex release still needs an
   object-ownership repair.
+- Added `planning/2026-11-12_mkrf_data_requests.md`, consolidating the
+  priority-1 ECA and fire/slash intake, priority-2 carbon/destination/access
+  items, required fields, and the public/private handling rule.
