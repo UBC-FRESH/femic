@@ -16697,3 +16697,15 @@ PYTHONPATH=src python -m femic.site_index \
   retention carbon range. Added
   `scripts/build_split_carbon_datasets.py`, `scripts/sum_carbon_runs.py`, and
   `scripts/build_carbon_target_schedule_from_dataset.py`.
+- Committed the tracked MKRF model artifacts at `aa3e25c`. The working XML
+  SHA-256 `61f79d…` matches the base `matrix_silv` source, and the fragments
+  hash matches the compiled dataset. `tracks/products.csv` was restored rather
+  than deleted because the build references it. The commit stores annex
+  pointers; analysis tables and the runtime curve bank/contract are regular
+  files.
+- Annex objects owned by `nobody` still reject the file-mode operation used by
+  `git-annex filter-process`, so ordinary `git add`/`git status` reports false
+  modifications on `fragments.shp`, `fragments.shx`, `curves.csv`,
+  `features.csv`, and `products.csv`. The model commit was written from the
+  index tree to avoid storing payloads. A clean annex release still needs an
+  object-ownership repair.
