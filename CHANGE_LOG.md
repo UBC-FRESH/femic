@@ -16712,3 +16712,7 @@ PYTHONPATH=src python -m femic.site_index \
 - Added `planning/2026-11-12_mkrf_data_requests.md`, consolidating the
   priority-1 ECA and fire/slash intake, priority-2 carbon/destination/access
   items, required fields, and the public/private handling rule.
+- Ran the HWP parameter variants across all three fixed-schedule retention
+  scenarios. The high < base < low HWP ordering holds in every physical
+  variant: high 40,385–88,211 tC, base 43,651–95,345 tC, low 45,605–99,631 tC.
+  HWP uncertainty changes magnitude, not the retention direction.
