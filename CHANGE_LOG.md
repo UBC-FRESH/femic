@@ -16716,3 +16716,15 @@ PYTHONPATH=src python -m femic.site_index \
   scenarios. The high < base < low HWP ordering holds in every physical
   variant: high 40,385–88,211 tC, base 43,651–95,345 tC, low 45,605–99,631 tC.
   HWP uncertainty changes magnitude, not the retention direction.
+- Extracted the Statlu watershed report tables into
+  `planning/2026-11-12_mkrf_watershed_report_inputs.md`: current/planned ECA,
+  road density, recovery thresholds, and harvest-system modifiers. The report
+  is present and is now the ECA/road-density calibration target; only the full
+  spatial watershed polygon layer remains missing.
+- Built `planning/2026-11-12_mkrf_fire_slash_assumptions.md` and its CSV. Pulled
+  the actual BC public fuel-type layer clipped to the MKRF boundary: C-5 70.7%,
+  D-1/2 13.8%, M-1/2 8.3%, C-3 3.5%, water/non-fuel 3.5%. Added recent cutblock
+  area (2020–2024 ~301 ha), slope distribution, FBP examples, slash-load
+  ranges, treatment-cost benchmarks, ignition/suppression assumptions, and
+  confidence levels. The remaining gaps are the prioritized shopping list for
+  Anna.
