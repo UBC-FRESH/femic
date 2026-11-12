@@ -16668,3 +16668,9 @@ PYTHONPATH=src python -m femic.site_index \
   near-zero carbon for managed stands once unmanaged classifier values were
   added. That path was removed; the target-area approximation is the current
   fallback until the classifier mapping is fixed.
+- Added a one-schedule HWP parameter sensitivity. HWP end stock ranges from
+  46,824 tC (30% solid wood) to 102,293 tC (70% solid wood); solid half-life
+  50/100/200 years gives 54,741/74,558/88,459 tC. The HWP parameter range is
+  larger than the fixed-schedule retention carbon range, so a single HWP point
+  is not a calibrated result. Displacement-enabled is reported only as a
+  substitution scenario.
