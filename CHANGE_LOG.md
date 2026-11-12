@@ -16681,3 +16681,19 @@ PYTHONPATH=src python -m femic.site_index \
   the curves. The prototypes were removed; the managed-area target schedule is
   the fallback. The next attempt should use a CBM-native IFM package export and
   a one-stand parity check before scenario runs.
+- Replaced the managed-area approximation with a split managed/unmanaged carbon
+  bridge. Each matrix is split into two 27-track runs; the managed run receives
+  the schedule, the unmanaged run has no events, and the accounts are summed.
+  The combined starting stock is 948,638.38 tC over 4,810.85 ha, matching the
+  whole-area run.
+- Split-bridge primary carbon: high 922,376 tC, base 918,199 tC, low
+  899,841 tC ecosystem end. This supersedes the managed-area-target numbers
+  above. Across three seeds the high range 922,376–951,342 tC does not overlap
+  base 893,450–918,199 or low 896,723–900,427 tC.
+- HWP reverses the ordering: high 66,849 tC, base 69,498 tC, low 73,041 tC.
+  The fixed-schedule replay gives high 946,067, base 918,199, low 901,555 tC.
+- Updated the HWP sensitivity to the split bridge: HWP stock ranges from
+  43,651 to 95,345 tC across the physical variants, still larger than the
+  retention carbon range. Added
+  `scripts/build_split_carbon_datasets.py`, `scripts/sum_carbon_runs.py`, and
+  `scripts/build_carbon_target_schedule_from_dataset.py`.
