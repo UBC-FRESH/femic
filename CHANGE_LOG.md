@@ -16666,8 +16666,8 @@ PYTHONPATH=src python -m femic.site_index \
   base 903,479 tC, low 888,507 tC ecosystem end, with HWP in the reverse order.
 - A 54-track managed/unmanaged package was prototyped, but LibCBM returned
   near-zero carbon for managed stands once unmanaged classifier values were
-  added. That path was removed; the target-area approximation is the current
-  fallback until the classifier mapping is fixed.
+  added. That path was removed; the target-area approximation was the interim
+  fallback until the split bridge below.
 - Added a one-schedule HWP parameter sensitivity. HWP end stock ranges from
   46,824 tC (30% solid wood) to 102,293 tC (70% solid wood); solid half-life
   50/100/200 years gives 54,741/74,558/88,459 tC. The HWP parameter range is
@@ -16678,8 +16678,8 @@ PYTHONPATH=src python -m femic.site_index \
   `ifm` classifier. Both collapsed managed carbon to 0.82 tC/ha, even with a
   managed-only inventory, while `get_merch_volumes` returned the correct
   age-volume curves. The failure is in LibCBM's classifier/yield lookup, not
-  the curves. The prototypes were removed; the managed-area target schedule is
-  the fallback. The next attempt should use a CBM-native IFM package export and
+  the curves. The prototypes were removed; the managed-area target schedule was the
+  interim fallback. The next attempt should use a CBM-native IFM package export and
   a one-stand parity check before scenario runs.
 - Replaced the managed-area approximation with a split managed/unmanaged carbon
   bridge. Each matrix is split into two 27-track runs; the managed run receives
