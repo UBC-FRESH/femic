@@ -16674,3 +16674,10 @@ PYTHONPATH=src python -m femic.site_index \
   larger than the fixed-schedule retention carbon range, so a single HWP point
   is not a calibrated result. Displacement-enabled is reported only as a
   substitution scenario.
+- Tested two IFM-aware carbon package designs: 54 track values and an explicit
+  `ifm` classifier. Both collapsed managed carbon to 0.82 tC/ha, even with a
+  managed-only inventory, while `get_merch_volumes` returned the correct
+  age-volume curves. The failure is in LibCBM's classifier/yield lookup, not
+  the curves. The prototypes were removed; the managed-area target schedule is
+  the fallback. The next attempt should use a CBM-native IFM package export and
+  a one-stand parity check before scenario runs.
