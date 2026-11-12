@@ -16728,3 +16728,8 @@ PYTHONPATH=src python -m femic.site_index \
   ranges, treatment-cost benchmarks, ignition/suppression assumptions, and
   confidence levels. The remaining gaps are the prioritized shopping list for
   Anna.
+- Posted the prioritized fire/slash data request to the Basecamp project message
+  board: https://app.basecamp.com/3683983/buckets/41175753/messages/10501316650
+  with the assumption note and CSV attached. Priority 1 is local fuel review,
+  measured slash load by harvest system, treatment cost/productivity, fire
+  weather, ignition/suppression, and values-at-risk.
