@@ -30,6 +30,7 @@
 [submodule "external/femic-tsa24-instance"]
 	path = external/femic-tsa24-instance
 	url = https://github.com/UBC-FRESH/femic-tsa24-instance.git
+	branch = main
 [submodule "external/femic-tsa40-instance"]
 	path = external/femic-tsa40-instance
 	url = https://github.com/UBC-FRESH/femic-tsa40-instance.git
