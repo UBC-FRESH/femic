@@ -19410,9 +19410,17 @@ def _normalize_polygonal_overlay_frame(
     normalized = frame.loc[~frame.geometry.is_empty].copy()
     if normalized.empty:
         return normalized
-    if normalized.geom_type.dropna().astype(str).isin(
-        ["Polygon", "MultiPolygon"]
-    ).all():
+    geom_types_series = normalized.geom_type.dropna().astype(str)
+    if geom_types_series.isin(["Polygon", "MultiPolygon"]).all():
+        geoms = normalized.geometry.array
+        type_ids = np.array([3 if value == "Polygon" else 6 for value in geom_types_series])
+        if (type_ids == 3).any():
+            geoms = geoms.copy()
+            geoms[type_ids == 3] = np.array(
+                [MultiPolygon([geometry]) for geometry in geoms[type_ids == 3]],
+                dtype=object,
+            )
+            normalized["geometry"] = geoms
         return normalized
 
     def _to_multipolygon(geometry: Any) -> Any:
@@ -19441,7 +19449,7 @@ def _normalize_polygonal_overlay_frame(
         for value in normalized.geom_type.dropna().astype(str).tolist()
         if str(value)
     }
-    if geom_types and not geom_types.issubset({"Polygon", "MultiPolygon"}):
+    if geom_types and not geom_types.issubset({"MultiPolygon"}):
         raise TsrRecipeError(
             "Exact polygon overlay requires polygonal geometries, but the frame "
             f"contained: {sorted(geom_types)}"
