@@ -7698,7 +7698,7 @@ def _clip_checkpoint_to_landscape_unit_chunks(
     )
     if len(lu_bc) == 1 and "LANDSCAPE_UNIT_ID" in lu_bc.columns:
         lu_id = str(lu_bc["LANDSCAPE_UNIT_ID"].iloc[0]).strip()
-        if lu_id in {"TSA03", "TSA08", "TSA11", "TSA14", "TSA16", "TSA17", "TSA20", "TSA23", "TSA24", "TSA26", "TSA27", "TSA29", "TSA30", "TSA40", "TSA41"}:
+        if lu_id in {"TSA03", "TSA08", "TSA11", "TSA14", "TSA16", "TSA17", "TSA20", "TSA23", "TSA24", "TSA26", "TSA27", "TSA29", "TSA30", "TSA31", "TSA40", "TSA41"}:
             # Reviewed single-LU partition for a TSA-level aspatial lane. The
             # checkpoint has already been clipped to this TSA boundary, so the
             # one-LU overlay would be an expensive no-op.
