@@ -7696,6 +7696,15 @@ def _clip_checkpoint_to_landscape_unit_chunks(
         .astype(str)
         .str.strip()
     )
+    if len(lu_bc) == 1 and "LANDSCAPE_UNIT_ID" in lu_bc.columns:
+        lu_id = str(lu_bc["LANDSCAPE_UNIT_ID"].iloc[0]).strip()
+        if lu_id in {"TSA26", "TSA29"}:
+            # Reviewed single-LU partition for a TSA-level aspatial lane. The
+            # checkpoint has already been clipped to this TSA boundary, so the
+            # one-LU overlay would be an expensive no-op.
+            label = str(lu_bc["_lu_name"].iloc[0]).strip() or "unnamed_lu"
+            chunk = checkpoint_bc.drop(columns=["_lu_name"], errors="ignore").copy()
+            return [(label, chunk)]
     overlay = gpd.overlay(
         checkpoint_bc,
         lu_bc[["_lu_name", "geometry"]],
