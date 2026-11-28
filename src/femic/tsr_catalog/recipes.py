@@ -18560,7 +18560,7 @@ def _execute_tsr_thlb_recipe_steps_reconstructed_lu(
                 current_area_ha = 0.0
                 for record in current_chunk_records:
                     current_area_ha += float(
-                        _resolve_canonical_stand_area_sqm(
+                        _resolve_effective_stand_area_sqm(
                             _load_lu_chunk_frame(Path(record["chunk_path"]))
                         ).sum()
                         / 10000.0
@@ -19255,7 +19255,7 @@ def _execute_tsr_thlb_recipe_steps(
                 ]
             else:
                 current_area_ha = float(
-                    _resolve_canonical_stand_area_sqm(checkpoint).sum() / 10000.0
+                    _resolve_effective_stand_area_sqm(checkpoint).sum() / 10000.0
                 )
                 if bool(updated_step.get("direct_target_removed_area")):
                     target_removed_area_ha = float(benchmark_marginal_area_ha)
