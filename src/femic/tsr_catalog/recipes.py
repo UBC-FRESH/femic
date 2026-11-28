@@ -7698,7 +7698,7 @@ def _clip_checkpoint_to_landscape_unit_chunks(
     )
     if len(lu_bc) == 1 and "LANDSCAPE_UNIT_ID" in lu_bc.columns:
         lu_id = str(lu_bc["LANDSCAPE_UNIT_ID"].iloc[0]).strip()
-        if lu_id in {"TSA23", "TSA26", "TSA27", "TSA29"}:
+        if lu_id in {"TSA23", "TSA24", "TSA26", "TSA27", "TSA29"}:
             # Reviewed single-LU partition for a TSA-level aspatial lane. The
             # checkpoint has already been clipped to this TSA boundary, so the
             # one-LU overlay would be an expensive no-op.
@@ -19410,6 +19410,10 @@ def _normalize_polygonal_overlay_frame(
     normalized = frame.loc[~frame.geometry.is_empty].copy()
     if normalized.empty:
         return normalized
+    if normalized.geom_type.dropna().astype(str).isin(
+        ["Polygon", "MultiPolygon"]
+    ).all():
+        return normalized
 
     def _to_multipolygon(geometry: Any) -> Any:
         if geometry is None:
@@ -19437,7 +19441,7 @@ def _normalize_polygonal_overlay_frame(
         for value in normalized.geom_type.dropna().astype(str).tolist()
         if str(value)
     }
-    if geom_types and not geom_types.issubset({"MultiPolygon"}):
+    if geom_types and not geom_types.issubset({"Polygon", "MultiPolygon"}):
         raise TsrRecipeError(
             "Exact polygon overlay requires polygonal geometries, but the frame "
             f"contained: {sorted(geom_types)}"
