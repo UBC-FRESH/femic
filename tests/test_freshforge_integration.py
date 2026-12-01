@@ -198,6 +198,31 @@ def test_provider_metadata_serializes_deterministically() -> None:
                     "Declare the instance provenance sidecar install and ws4 quality gate."
                 ),
             },
+            {
+                "id": "run_script",
+                "inputs": [],
+                "outputs": ["script_result"],
+                "parameters": ["script", "args"],
+                "artifacts": [],
+                "name": "Run an instance build script",
+                "description": (
+                    "Declare a Python build-script seam for instance-owned workflow "
+                    "steps such as young-cohort reconstruction, AU preparation, and "
+                    "XML repair."
+                ),
+            },
+            {
+                "id": "run_command",
+                "inputs": [],
+                "outputs": ["command_result"],
+                "parameters": ["command", "args"],
+                "artifacts": [],
+                "name": "Run an instance build command",
+                "description": (
+                    "Declare a command seam for instance-owned workflow steps such as "
+                    "ws4 build, validate, and state-watch."
+                ),
+            },
         ],
         "name": "FEMIC model-build provider",
         "description": (
@@ -554,6 +579,60 @@ def test_ws4_quality_provider_builds_the_install_and_check_command() -> None:
             "config/targets.tsa46_full.yaml",
             "--check",
         )
+    ]
+
+
+def test_run_script_and_run_command_providers_build_instance_commands() -> None:
+    from freshforge.execution import RunContext
+    from freshforge.records import RunStatus, WorkflowNode
+
+    commands: list[tuple[str, ...]] = []
+    provider = FemicFreshForgeProvider(command_runner=_successful_runner(commands))
+    context = RunContext(workflow_id="wf", workdir=Path("."))
+
+    script_type = next(
+        item for item in provider.metadata().node_types if item.id == "run_script"
+    )
+    script_node = WorkflowNode(
+        id="reconstruct",
+        provider="femic.run_script",
+        parameters={
+            "script": "fresh-tsa-portal/scripts/reconstruct_tsa07_young_thlb.py",
+            "args": ["--instance-root", "."],
+        },
+    )
+    script_result = provider.run_node(script_node, script_type, context=context)
+    assert script_result.status is RunStatus.SUCCESS
+
+    command_type = next(
+        item for item in provider.metadata().node_types if item.id == "run_command"
+    )
+    command_node = WorkflowNode(
+        id="build",
+        provider="femic.run_command",
+        parameters={
+            "command": "ws4 build",
+            "args": ["--xml", "output/forestmodel.xml", "--out", "ws4/build/compiled"],
+        },
+    )
+    command_result = provider.run_node(command_node, command_type, context=context)
+    assert command_result.status is RunStatus.SUCCESS
+
+    assert commands == [
+        (
+            sys.executable,
+            "fresh-tsa-portal/scripts/reconstruct_tsa07_young_thlb.py",
+            "--instance-root",
+            ".",
+        ),
+        (
+            "ws4",
+            "build",
+            "--xml",
+            "output/forestmodel.xml",
+            "--out",
+            "ws4/build/compiled",
+        ),
     ]
 
 

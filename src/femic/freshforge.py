@@ -6,6 +6,7 @@ caller explicitly invokes ``freshforge run`` against providers from this module.
 
 from __future__ import annotations
 
+import shlex
 import subprocess
 import sys
 from collections.abc import Callable, Sequence
@@ -129,6 +130,26 @@ _NODE_CONTRACTS: tuple[_NodeContract, ...] = (
         outputs=("quality_report",),
         parameters=("instance_root", "dataset", "sidecar", "targets", "check"),
         artifacts=("quality_report",),
+    ),
+    _NodeContract(
+        id="run_script",
+        name="Run an instance build script",
+        description=(
+            "Declare a Python build-script seam for instance-owned workflow steps "
+            "such as young-cohort reconstruction, AU preparation, and XML repair."
+        ),
+        outputs=("script_result",),
+        parameters=("script", "args"),
+    ),
+    _NodeContract(
+        id="run_command",
+        name="Run an instance build command",
+        description=(
+            "Declare a command seam for instance-owned workflow steps such as "
+            "ws4 build, validate, and state-watch."
+        ),
+        outputs=("command_result",),
+        parameters=("command", "args"),
     ),
 )
 
@@ -459,6 +480,8 @@ def _generic_command_builders() -> dict[str, Callable[[Any, Any], tuple[str, ...
         "export_woodstock": _build_export_woodstock_command,
         "ws3_bridge": _build_ws3_bridge_command,
         "ws4_quality": _build_ws4_quality_command,
+        "run_script": _build_run_script_command,
+        "run_command": _build_run_command_command,
     }
 
 
@@ -656,6 +679,39 @@ def _build_ws3_bridge_command(node: Any, _context: Any) -> tuple[str, ...]:
     )
     _append_option(command, node, "period_length", "--period-length")
     return tuple(command)
+
+
+def _node_args(node: Any) -> list[str]:
+    """Return a node's ``args`` parameter as a command-line token list."""
+    value = node.parameters.get("args", [])
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return shlex.split(value)
+    if isinstance(value, (list, tuple)):
+        return [str(item) for item in value]
+    raise ValueError(f"FEMIC node '{node.id}' parameter 'args' must be a list or string.")
+
+
+def _build_run_script_command(node: Any, _context: Any) -> tuple[str, ...]:
+    """Build a Python script invocation for an instance-owned build step."""
+    return tuple(
+        [
+            sys.executable,
+            _parameter(node, "script"),
+            *_node_args(node),
+        ]
+    )
+
+
+def _build_run_command_command(node: Any, _context: Any) -> tuple[str, ...]:
+    """Build a direct command invocation for an instance-owned build step."""
+    command = shlex.split(_parameter(node, "command"))
+    if not command:
+        raise ValueError(
+            f"FEMIC node '{node.id}' parameter 'command' must contain a command."
+        )
+    return tuple([*command, *_node_args(node)])
 
 
 def _missing_key_diagnostics(
