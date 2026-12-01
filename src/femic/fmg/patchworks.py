@@ -3365,6 +3365,21 @@ def build_patchworks_forestmodel_definition(
                 if managed_total_curve is not None
                 else {}
             )
+            # A natural-origin stand keeps its natural yield curve until harvest;
+            # only planted (post-harvest) stands use the managed curve.  Using the
+            # managed total for natural origin overstates the standing inventory and
+            # makes the harvest sequence cut too few hectares of too-old timber.
+            origin_total_curve = (
+                managed_total_curve if origin == "planted" else unmanaged_total_curve
+            )
+            origin_total_curve_ref = (
+                managed_curve_ref if origin == "planted" else unmanaged_curve_ref
+            )
+            origin_derived_yield_curves = (
+                managed_derived_yield_curves
+                if origin == "planted"
+                else unmanaged_derived_yield_curves
+            )
 
             unmanaged_attrs = [
                 AttributeBinding(label="feature.Area.unmanaged", curve_idref="unity"),
@@ -3378,7 +3393,7 @@ def build_patchworks_forestmodel_definition(
                 AttributeBinding(label="feature.Area.managed", curve_idref="unity"),
                 AttributeBinding(
                     label="feature.Yield.managed.Total",
-                    curve_idref=managed_curve_ref,
+                    curve_idref=origin_total_curve_ref,
                 ),
                 *old_growth_feature_attrs,
             ]
@@ -3409,11 +3424,11 @@ def build_patchworks_forestmodel_definition(
                 ),
                 AttributeBinding(
                     label="product.Yield.managed.Total",
-                    curve_idref=managed_curve_ref,
+                    curve_idref=origin_total_curve_ref,
                 ),
                 AttributeBinding(
                     label="product.HarvestedVolume.managed.Total.CC",
-                    curve_idref=managed_curve_ref,
+                    curve_idref=origin_total_curve_ref,
                 ),
             ]
             if "log-grades" in btc_indicator_bank_names:
@@ -3422,8 +3437,8 @@ def build_patchworks_forestmodel_definition(
                     curves=curves,
                     managed_indicator_curves=managed_indicator_curves,
                     source_curve_points=(
-                        managed_total_curve.points
-                        if managed_total_curve is not None
+                        origin_total_curve.points
+                        if origin_total_curve is not None
                         else ()
                     ),
                     au_token=au_token,
@@ -3438,11 +3453,11 @@ def build_patchworks_forestmodel_definition(
                     product_attrs=product_attrs,
                     curves=curves,
                     total_curve_points=(
-                        managed_total_curve.points
-                        if managed_total_curve is not None
+                        origin_total_curve.points
+                        if origin_total_curve is not None
                         else ()
                     ),
-                    species_total_curve_points_by_species=managed_derived_yield_curves,
+                    species_total_curve_points_by_species=origin_derived_yield_curves,
                     grade_curve_points_by_indicator=log_grade_curves,
                     au_token=au_token,
                     origin=origin,
@@ -5474,6 +5489,11 @@ def write_fragments_shapefile(*, fragments_gdf: Any, path: Path) -> None:
     """Write fragments shapefile (directory + sidecar files)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     export_gdf = fragments_gdf.copy()
+    if "geometry" in export_gdf.columns:
+        export_gdf = export_gdf[
+            export_gdf.geometry.geom_type.isin(["Polygon", "MultiPolygon"])
+            & ~export_gdf.geometry.is_empty
+        ].copy()
     if FRAGMENT_ID_COLUMN in export_gdf.columns:
         export_gdf = export_gdf.rename(
             columns={FRAGMENT_ID_COLUMN: FRAGMENT_ID_SHAPEFILE_COLUMN}

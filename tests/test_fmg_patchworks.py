@@ -293,6 +293,74 @@ def test_build_forestmodel_xml_tree_contains_cc_and_curve_refs() -> None:
     assert "AU eq 985501000" in xml_text
 
 
+def test_build_forestmodel_xml_tree_uses_natural_total_for_natural_origin() -> None:
+    au_table = pd.DataFrame(
+        [
+            {
+                "au_id": 985501000,
+                "tsa": "k3z",
+                "stratum_code": "CWHvm_HW+FDC",
+                "si_level": "L",
+                "managed_curve_id": 985521000,
+                "unmanaged_curve_id": 985501000,
+            }
+        ]
+    )
+    curve_table = pd.DataFrame(
+        [
+            {"curve_id": 985501000, "curve_type": "unmanaged"},
+            {"curve_id": 985521000, "curve_type": "managed"},
+        ]
+    )
+    curve_points = pd.DataFrame(
+        [
+            {"curve_id": 985501000, "x": 1, "y": 10.0},
+            {"curve_id": 985521000, "x": 1, "y": 12.0},
+        ]
+    )
+    root = build_forestmodel_xml_tree(
+        au_table=au_table,
+        curve_table=curve_table,
+        curve_points_table=curve_points,
+    )
+
+    def select_with(*needles: str) -> et.Element:
+        for select in root.iter("select"):
+            statement = select.get("statement", "")
+            if all(needle in statement for needle in needles):
+                return select
+        raise AssertionError(f"no select matching {needles}")
+
+    def curve_ref(select: et.Element, label: str) -> str:
+        for attribute in select.iter("attribute"):
+            if attribute.get("label") == label:
+                curve = attribute.find("curve")
+                assert curve is not None
+                return curve.get("idref", "")
+        raise AssertionError(f"no {label} in select")
+
+    natural = select_with(
+        "ORIGIN eq 'natural'", "IFM eq 'managed'", "SILV_STATE eq 'baseline'"
+    )
+    assert curve_ref(natural, "feature.Yield.managed.Total") == (
+        "unmanaged_total_CWHvm_HW_FDC_L_985501000"
+    )
+    natural_harvest = select_with(
+        "ORIGIN eq 'natural'",
+        "IFM eq 'managed'",
+        "SILV_STATE eq 'baseline'",
+        "treatment eq 'CC'",
+    )
+    assert curve_ref(
+        natural_harvest, "product.HarvestedVolume.managed.Total.CC"
+    ) == "unmanaged_total_CWHvm_HW_FDC_L_985501000"
+
+    planted = select_with("ORIGIN eq 'planted'", "IFM eq 'managed'")
+    assert curve_ref(planted, "feature.Yield.managed.Total") == (
+        "managed_total_CWHvm_HW_FDC_L_985521000"
+    )
+
+
 def test_build_forestmodel_xml_tree_adds_retention_to_managed_selects() -> None:
     au_table = pd.DataFrame(
         [
