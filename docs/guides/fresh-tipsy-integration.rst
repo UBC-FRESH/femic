@@ -75,6 +75,32 @@ Data prerequisites
 Raw TIPSY tables and normalized assets are not redistributed by
 ``fresh-tipsy``. Rebuild assets from the local licensed install.
 
+Import-safe adapter
+-------------------
+
+``femic.fresh_tipsy`` wraps the same calls so a FEMIC stage can use them
+without guarding the import:
+
+.. code-block:: python
+
+   from pathlib import Path
+
+   from femic import fresh_tipsy
+
+   payload = fresh_tipsy.query_growth(
+       Path(catalog_path), Path(tipsy_install), {"species_code": "PLI", "site_index": 20, "age": 80}
+   )
+
+When the extra is installed, ``payload`` is the ``fresh-tipsy`` envelope
+unchanged. When it is absent, every function returns a structured
+``unavailable`` payload with ``error.code == "fresh_tipsy_unavailable"`` and
+``result is None``; nothing raises, so FEMIC keeps its existing path.
+``femic.fresh_tipsy.available()`` reports which of the two applies.
+
+The wrapper adds no rules of its own: it imports ``fresh_tipsy.integrations``
+and passes the payload through. The contract is recorded in
+:doc:`/reference/contracts/fresh-tipsy-adapter`.
+
 Optional test
 -------------
 
