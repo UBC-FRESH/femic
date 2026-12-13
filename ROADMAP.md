@@ -4254,3 +4254,18 @@ BEC-unit/species range because VRI has no site series. The 2014 addendum adds
 forced into the polygon table.
 
 Detailed contract: `docs/reference/contracts/site-index-reconciliation.rst`.
+
+## Phase 120: fresh-tipsy adapter adoption
+
+- [x] P120.1 Adopt the optional fresh-tipsy dependency and thin adapter
+  - [x] Add the `fresh-tipsy` optional dependency.
+  - [x] Add `src/femic/fresh_tipsy.py` with a structured unavailable payload.
+  - [x] Add skip-safe adapter tests.
+  - [x] Add the contract page, the contracts index entry, and the `llms.txt` link.
+
+Acceptance: FEMIC imports the adapter and calls a documented query with
+provenance when the extra is installed, and keeps its existing path with a
+structured `unavailable` payload when it is not; no FEMIC behaviour changes
+without the extra.
+
+Detailed contract: `docs/reference/contracts/fresh-tipsy-adapter.rst`.

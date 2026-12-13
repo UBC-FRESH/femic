@@ -22,6 +22,7 @@
 ## Core contracts
 
 - [Contracts index](reference/contracts/index.html)
+- [fresh-tipsy adapter](reference/contracts/fresh-tipsy-adapter.html): the optional dependency, its payload, and the unavailable contract.
 - [Patchworks model semantics](reference/contracts/patchworks-model-semantics.html)
 - [Repository runtime invariants](reference/contracts/repo-runtime-invariants.html)
 - [Instance and data roots](reference/contracts/instance-and-data-roots.html)

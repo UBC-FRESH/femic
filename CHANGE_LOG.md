@@ -1,3 +1,16 @@
+# 2026-12-13 — fresh-tipsy adapter adoption
+
+- Added the `fresh-tipsy` optional dependency and `src/femic/fresh_tipsy.py`, a
+  thin adapter that passes the fresh-tipsy payload through with its provenance
+  and returns a structured `unavailable` payload when the extra is absent.
+- Added `tests/test_fresh_tipsy_adapter.py`, the contract page
+  `docs/reference/contracts/fresh-tipsy-adapter.rst`, its contracts-index entry,
+  and the `llms.txt` link.
+
+Verification:
+- `pytest -q tests/test_fresh_tipsy_adapter.py` -> 3 passed.
+- `ruff check src/femic/fresh_tipsy.py tests/test_fresh_tipsy_adapter.py` clean.
+
 # 2026-10-29 — INV-01 local CWH pilot fit
 
 - Fitted three local CWH model cards from 14 public FAIB PSP plots and
