@@ -4925,7 +4925,7 @@ limits are accurate; no machine-specific paths are published.
 
 Parent issue: #613
 Branch: `feature/p144-fresh-tipsy-adapter`
-Status: active
+Status: complete
 
 Goal: let FEMIC call the optional `fresh-tipsy` queries without guarding the import, with a
 structured `unavailable` payload when the extra is absent.
@@ -4945,5 +4945,6 @@ provenance fields; with the extra absent every function returns
 `status == "unavailable"` and `error.code == "fresh_tipsy_unavailable"` without raising;
 no FEMIC stage or default path changes.
 
-Detailed contract: `docs/reference/contracts/fresh-tipsy-adapter.rst`.
+Merged: PR #614 as `58dd34b`.
 
+Detailed contract: `docs/reference/contracts/fresh-tipsy-adapter.rst`.
