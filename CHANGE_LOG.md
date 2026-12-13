@@ -1,3 +1,18 @@
+# 2026-12-13 — Import-safe fresh-tipsy adapter
+
+- Added `src/femic/fresh_tipsy.py`, a thin import-safe adapter over the optional
+  `fresh-tipsy` extra. With the extra installed it returns the fresh-tipsy
+  payload unchanged, including `fresh_tipsy_version` and
+  `data_manifest_sha256`; with the extra absent every call returns a structured
+  `unavailable` payload with `error.code == "fresh_tipsy_unavailable"` and
+  nothing raises.
+- Added `tests/test_fresh_tipsy_adapter.py`, the contract page
+  `docs/reference/contracts/fresh-tipsy-adapter.rst`, its contracts-index entry,
+  the `llms.txt` link, and an import-safe section in
+  `docs/guides/fresh-tipsy-integration.rst`.
+- No `fresh-tipsy` code is vendored, no raw TIPSY table is added, and no FEMIC
+  stage or default path changes.
+
 # 2026-11-09 — Optional fresh-tipsy integration
 
 - Added the optional `fresh-tipsy` extra (`femic[fresh-tipsy]`) with

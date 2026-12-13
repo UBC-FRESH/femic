@@ -4920,3 +4920,30 @@ Tasks:
 
 Acceptance: Sphinx builds with warnings as errors; the page is reachable; the evidence and
 limits are accurate; no machine-specific paths are published.
+
+## Phase 144: Import-safe fresh-tipsy adapter
+
+Parent issue: #613
+Branch: `feature/p144-fresh-tipsy-adapter`
+Status: active
+
+Goal: let FEMIC call the optional `fresh-tipsy` queries without guarding the import, with a
+structured `unavailable` payload when the extra is absent.
+
+Tasks:
+
+- [x] P144.1 Add the import-safe adapter and its contract (`#613`)
+  - [x] Add `src/femic/fresh_tipsy.py` with `available`, `query_growth`,
+    `recover_products`, `run_economics`, and `asset_provenance`.
+  - [x] Add skip-safe adapter tests.
+  - [x] Add the contract page, the contracts-index entry, the `llms.txt` link, and the
+    guide section.
+  - [x] Run the repository gates and open the phase pull request.
+
+Acceptance: with the extra installed the adapter returns the fresh-tipsy payload with its
+provenance fields; with the extra absent every function returns
+`status == "unavailable"` and `error.code == "fresh_tipsy_unavailable"` without raising;
+no FEMIC stage or default path changes.
+
+Detailed contract: `docs/reference/contracts/fresh-tipsy-adapter.rst`.
+
